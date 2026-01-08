@@ -4,7 +4,6 @@ import joblib
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import AdaBoostClassifier,RandomForestClassifier
-from sklearn.tree import DecisionTreeClassifierfrom 
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import accuracy_score, recall_score, precision_score, f1_score
@@ -25,8 +24,6 @@ def main():
     data_path = os.path.join(grandparent_dir, 'data', 'bank-additional-full.csv')
     
     X_train, X_test, Y_train, Y_test = load_and_preprocess_data(data_path)
-
-    print(f"Training data shape: {X_train.shape}")
     
     smote_tomek = SMOTETomek(random_state=18)
     X_train, Y_train = smote_tomek.fit_resample(X_train, Y_train)
